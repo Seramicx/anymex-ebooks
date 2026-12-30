@@ -1,0 +1,89 @@
+[
+  {
+    "bookSourceName": "ReadFrom",
+    "bookSourceUrl": "https://readfrom.net/",
+    "bookSourceGroup": "Books",
+    "bookSourceComment": "Modern published ebooks (GrayCity platform). Online reading, paginated chapters. Search is shallow (~6 results per query) - vary your search terms.",
+    "bookSourceType": 0,
+    "searchUrl": "https://readfrom.net/build_in_search/?q={{key}}",
+    "header": {
+      "Cookie": "bot_verified=passed_154"
+    },
+    "ruleSearch": {
+      "bookList": "div.box_in",
+      "name": "h2.title a@text",
+      "author": "h5.title a@text",
+      "coverUrl": "a.highslide img@src",
+      "bookUrl": "h2.title a@href",
+      "intro": "div.text5@text"
+    },
+    "ruleBookInfo": {
+      "name": "h2.title@text##,\\s*page\\s*\\d+.*##",
+      "author": "div.speedbar a!0@text",
+      "coverUrl": "a.highslide img@src##graycity\\.net##readfrom.net###"
+    },
+    "ruleToc": {
+      "chapterList": "meta[property=\"og:url\"],div.box_in>center>div.splitnewsnavigation2 a",
+      "chapterName": "text",
+      "chapterUrl": "href||content"
+    },
+    "ruleContent": {
+      "content": "div#textToRead@html"
+    }
+  },
+  {
+    "bookSourceName": "ReadOnlineFreeBook",
+    "bookSourceUrl": "https://readonlinefreebook.com/",
+    "bookSourceGroup": "Books",
+    "bookSourceComment": "Classic and published ebooks, full-chapter online reading. Search returns few results; try different keywords or author names.",
+    "bookSourceType": 0,
+    "searchUrl": "https://readonlinefreebook.com/index/search/q/{{key}}",
+    "ruleSearch": {
+      "bookList": "div.item",
+      "name": "div.title a@text",
+      "coverUrl": "div.images img@src",
+      "bookUrl": "div.title a@href"
+    },
+    "ruleBookInfo": {
+      "name": "h1@text",
+      "author": "a[href^=\"/s/q/\"]@text"
+    },
+    "ruleToc": {
+      "chapterList": "div.list_chapter a",
+      "chapterName": "text",
+      "chapterUrl": "href"
+    },
+    "ruleContent": {
+      "content": "div#des_novel@html"
+    }
+  },
+  {
+    "bookSourceName": "Project Gutenberg",
+    "bookSourceUrl": "https://www.gutenberg.org/",
+    "bookSourceGroup": "Books",
+    "bookSourceComment": "Public-domain classics. Each book opens as one whole-book chapter (the online reader page); internal per-chapter links can't be resolved by the bridge. Search returns the first 25 hits only (no pagination support in the rule engine).",
+    "bookSourceType": 0,
+    "searchUrl": "https://www.gutenberg.org/ebooks/search/?query={{key}}",
+    "ruleSearch": {
+      "bookList": "li.booklink",
+      "name": "span.title@text",
+      "author": "span.subtitle@text",
+      "coverUrl": "img.cover-thumb@src",
+      "bookUrl": "a.link@href"
+    },
+    "ruleBookInfo": {
+      "name": "h1@text## by .*$##",
+      "author": "a[itemprop=\"creator\"]@text",
+      "intro": "meta[property=\"og:description\"]@content",
+      "coverUrl": "meta[property=\"og:image\"]@content"
+    },
+    "ruleToc": {
+      "chapterList": "a.read-online-button",
+      "chapterName": "text",
+      "chapterUrl": "href"
+    },
+    "ruleContent": {
+      "content": "div.chapter@html"
+    }
+  }
+]
