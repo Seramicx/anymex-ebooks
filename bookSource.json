@@ -3,7 +3,7 @@
     "bookSourceName": "ReadFrom",
     "bookSourceUrl": "https://readfrom.net/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Modern published ebooks (GrayCity platform). Online reading, paginated chapters. Search is shallow (~6 results per query) - vary your search terms.",
+    "bookSourceComment": "Modern published ebooks (GrayCity platform). Online reading, paginated chapters. AnymeX lists the pages bottom-up (last page first); tap the lowest number to start at page 1, and swipe the chapter pill for later pages. Search is shallow (~6 results per query) - vary your search terms.",
     "bookSourceType": 0,
     "searchUrl": "https://readfrom.net/build_in_search/?q={{key}}",
     "header": {
@@ -28,14 +28,14 @@
       "chapterUrl": "href||content"
     },
     "ruleContent": {
-      "content": "div#textToRead@html"
+      "content": "div#textToRead@html##<a class=.highslide[\\s\\S]*?(?=(?:&nbsp;|\\u00a0)\\s*(?:Chapter|Prologue|Epilogue|Episode|Part)\\s+\\d+\\s*<br\\s*/?>\\s*<br\\s*/?>\\s*(?:&nbsp;|\\u00a0)\\s+(?!(?:Chapter|Prologue|Epilogue|Episode|Part)\\s+\\d+|Title Page|Dedication|Copyright|Contents|\\[)[^<]{20,})###<center>[\\s\\S]*"
     }
   },
   {
     "bookSourceName": "ReadOnlineFreeBook",
     "bookSourceUrl": "https://readonlinefreebook.com/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Classic and published ebooks, full-chapter online reading. Search returns few results; try different keywords or author names.",
+    "bookSourceComment": "Older library with full-chapter online reading, mostly public domain and out-of-print titles. Search matches titles by keyword, so modern books are mostly missing; try older titles, authors, or one distinctive word.",
     "bookSourceType": 0,
     "searchUrl": "https://readonlinefreebook.com/index/search/q/{{key}}",
     "ruleSearch": {
