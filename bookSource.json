@@ -36,7 +36,7 @@
     "bookSourceName": "ReadOnlineFreeBook",
     "bookSourceUrl": "https://readonlinefreebook.com/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Older library with full-chapter online reading, mostly public domain and out-of-print titles. Search matches titles by keyword, so modern books are mostly missing; try older titles, authors, or one distinctive word. AnymeX flips chapter lists, so pick All in the ranges and Order Descending to read chapter 1 first.",
+    "bookSourceComment": "Older library with full-chapter online reading, mostly public domain and out-of-print titles. Each book is split into page chunks (a few Gutenberg chapters each), listed as Page 1..N. AnymeX flips chapter lists, so pick All in the ranges and Order Descending to read page 1 first. Search matches titles by keyword, so modern books are mostly missing; try older titles, authors, or one distinctive word.",
     "bookSourceType": 0,
     "searchUrl": "https://readonlinefreebook.com/index/search/q/{{key}}",
     "ruleSearch": {
@@ -50,45 +50,42 @@
       "author": "a[href^=\"/s/q/\"]@text"
     },
     "ruleToc": {
-      "chapterList": "div.list_chapter a",
+      "chapterList": "div.list-page-novel a",
       "chapterName": "text",
       "chapterUrl": "href"
     },
     "ruleContent": {
       "content": "div#des_novel@html"
     },
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   {
     "bookSourceName": "Project Gutenberg",
-    "bookSourceUrl": "https://www.gutenberg.org/",
+    "bookSourceUrl": "https://readonlinefreebook.com/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Public-domain classics. Each book opens as one whole-book chapter: Gutenberg serves every ebook as a single HTML file, so there are no per-chapter pages to link to. The book page's site header, footer and contents table are stripped, so the chapter starts on the title and first line of the text. Search pages through results 25 at a time (scroll to load more).",
+    "bookSourceComment": "Public-domain classics read per chapter. gutenberg.org serves every ebook as one HTML file, which AnymeX cannot split into chapter pages, so this source reads the Gutenberg corpus from a mirror that splits each book into page chunks of a few chapters (Pride and Prejudice = 46 pages). Each page opens on the story text. AnymeX flips chapter lists, so pick All in the ranges and Order Descending to read page 1 first. Search matches titles by keyword; try a distinctive word or an author.",
     "bookSourceType": 0,
-    "searchUrl": "https://www.gutenberg.org/ebooks/search/?query={{key}}<&start_index={{page}}5>",
+    "searchUrl": "https://readonlinefreebook.com/index/search/q/{{key}}",
     "ruleSearch": {
-      "bookList": "li.booklink",
-      "name": "span.title@text",
-      "author": "span.subtitle@text",
-      "coverUrl": "img.cover-thumb@src",
-      "bookUrl": "a.link@href"
+      "bookList": "div.item",
+      "name": "div.title a@text",
+      "coverUrl": "div.images img@src",
+      "bookUrl": "div.title a@href"
     },
     "ruleBookInfo": {
-      "name": "h1@text## by .*$##",
-      "author": "a[itemprop=\"creator\"]@text",
-      "intro": "meta[property=\"og:description\"]@content",
-      "coverUrl": "meta[property=\"og:image\"]@content",
-      "tocUrl": "{{@@a.read-online-button@href}}"
+      "name": "h1@text",
+      "author": "a[href^=\"/s/q/\"]@text",
+      "coverUrl": "div.images img@src",
+      "intro": "div#des_novel@text"
     },
     "ruleToc": {
-      "chapterList": "meta[property=\"og:url\"]",
+      "chapterList": "div.list-page-novel a",
       "chapterName": "text",
-      "chapterUrl": "@content"
+      "chapterUrl": "href"
     },
     "ruleContent": {
-      "content": "body@html",
-      "replaceRegex": "<header[^>]*>[\\s\\S]*?</header>###<footer[^>]*>[\\s\\S]*?</footer>###<h2[^>]*>\\s*CONTENTS\\s*</h2>[\\s\\S]*?</table>###<p class=\"toc\">[\\s\\S]*?</p>"
+      "content": "div#des_novel@html"
     },
-    "version": "1.1.0"
+    "version": "1.2.0"
   }
 ]
