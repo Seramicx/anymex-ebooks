@@ -3,7 +3,7 @@
     "bookSourceName": "ReadFrom",
     "bookSourceUrl": "https://readfrom.net/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Modern published ebooks (GrayCity platform). Each book is split into ~700-word pages, listed here as Chapter 1..N. AnymeX always shows the list highest-chapter-first, so Chapter 1 sits at the bottom — scroll to it (or pick the last range / All in the chapter selector) and tap it to start at the real beginning. Chapter 1 opens on the actual story text; the cover, contents list, title page and copyright are stripped. Search returns up to ~100 results per query in one page.",
+    "bookSourceComment": "Modern published ebooks (GrayCity platform). Each book is split into ~700-word pages, listed as Chapter 1..N in true reading order. AnymeX flips Legado chapter lists, so by default the last page sits on top and reading runs backwards. To read from the beginning: pick All in the chapter ranges, tap Order and choose Descending so Chapter 1 sits on top, then tap it — swiping advances 1 to N. Chapter 1 opens on the actual story text; the cover, contents list, title page and copyright are stripped. Search returns up to ~100 results per query in one page.",
     "bookSourceType": 0,
     "searchUrl": "https://readfrom.net/build_in_search/?q={{key}}",
     "header": {
@@ -24,19 +24,19 @@
     },
     "ruleToc": {
       "chapterList": "meta[property=\"og:url\"],div.box_in>center>div.splitnewsnavigation2 a",
-      "chapterName": "text##(\\d+)##Chapter $1",
+      "chapterName": "##[\\s\\S]*##",
       "chapterUrl": "href||@content"
     },
     "ruleContent": {
       "content": "div#textToRead@html##<a class=.highslide[\\s\\S]*?(?=(?:&nbsp;|\\u00a0)\\s*(?:Chapter|Prologue|Epilogue|Episode|Part)\\s+\\d+\\s*<br\\s*/?>\\s*<br\\s*/?>\\s*(?:&nbsp;|\\u00a0)\\s+(?!(?:Chapter|Prologue|Epilogue|Episode|Part)\\s+\\d+|Title Page|Dedication|Copyright|Contents|\\[)[^<]{20,})###<center>[\\s\\S]*"
     },
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   {
     "bookSourceName": "ReadOnlineFreeBook",
     "bookSourceUrl": "https://readonlinefreebook.com/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Older library with full-chapter online reading, mostly public domain and out-of-print titles. Search matches titles by keyword, so modern books are mostly missing; try older titles, authors, or one distinctive word.",
+    "bookSourceComment": "Older library with full-chapter online reading, mostly public domain and out-of-print titles. Search matches titles by keyword, so modern books are mostly missing; try older titles, authors, or one distinctive word. AnymeX flips chapter lists, so pick All in the ranges and Order Descending to read chapter 1 first.",
     "bookSourceType": 0,
     "searchUrl": "https://readonlinefreebook.com/index/search/q/{{key}}",
     "ruleSearch": {
