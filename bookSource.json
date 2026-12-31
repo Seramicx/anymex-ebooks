@@ -3,7 +3,7 @@
     "bookSourceName": "ReadFrom",
     "bookSourceUrl": "https://readfrom.net/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Modern published ebooks (GrayCity platform). Online reading, paginated chapters. AnymeX lists the pages bottom-up (last page first); tap the lowest number to start at page 1, and swipe the chapter pill for later pages. Search returns up to ~100 results per query in one page.",
+    "bookSourceComment": "Modern published ebooks (GrayCity platform). Each book is split into ~700-word pages, listed here as Chapter 1..N. AnymeX always shows the list highest-chapter-first, so Chapter 1 sits at the bottom — scroll to it (or pick the last range / All in the chapter selector) and tap it to start at the real beginning. Chapter 1 opens on the actual story text; the cover, contents list, title page and copyright are stripped. Search returns up to ~100 results per query in one page.",
     "bookSourceType": 0,
     "searchUrl": "https://readfrom.net/build_in_search/?q={{key}}",
     "header": {
@@ -24,8 +24,8 @@
     },
     "ruleToc": {
       "chapterList": "meta[property=\"og:url\"],div.box_in>center>div.splitnewsnavigation2 a",
-      "chapterName": "text",
-      "chapterUrl": "href||content"
+      "chapterName": "text##(\\d+)##Chapter $1",
+      "chapterUrl": "href||@content"
     },
     "ruleContent": {
       "content": "div#textToRead@html##<a class=.highslide[\\s\\S]*?(?=(?:&nbsp;|\\u00a0)\\s*(?:Chapter|Prologue|Epilogue|Episode|Part)\\s+\\d+\\s*<br\\s*/?>\\s*<br\\s*/?>\\s*(?:&nbsp;|\\u00a0)\\s+(?!(?:Chapter|Prologue|Epilogue|Episode|Part)\\s+\\d+|Title Page|Dedication|Copyright|Contents|\\[)[^<]{20,})###<center>[\\s\\S]*"
@@ -61,7 +61,7 @@
     "bookSourceName": "Project Gutenberg",
     "bookSourceUrl": "https://www.gutenberg.org/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Public-domain classics. Each book opens as one whole-book chapter: Gutenberg serves every ebook as a single HTML file, so there are no per-chapter pages to link to. Search pages through results 25 at a time (scroll to load more).",
+    "bookSourceComment": "Public-domain classics. Each book opens as one whole-book chapter: Gutenberg serves every ebook as a single HTML file, so there are no per-chapter pages to link to. The book page's site header, footer and contents table are stripped, so the chapter starts on the title and first line of the text. Search pages through results 25 at a time (scroll to load more).",
     "bookSourceType": 0,
     "searchUrl": "https://www.gutenberg.org/ebooks/search/?query={{key}}<&start_index={{page}}5>",
     "ruleSearch": {
@@ -75,15 +75,17 @@
       "name": "h1@text## by .*$##",
       "author": "a[itemprop=\"creator\"]@text",
       "intro": "meta[property=\"og:description\"]@content",
-      "coverUrl": "meta[property=\"og:image\"]@content"
+      "coverUrl": "meta[property=\"og:image\"]@content",
+      "tocUrl": "{{@@a.read-online-button@href}}"
     },
     "ruleToc": {
       "chapterList": "meta[property=\"og:url\"]",
       "chapterName": "text",
-      "chapterUrl": "content"
+      "chapterUrl": "@content"
     },
     "ruleContent": {
-      "content": "div.chapter@html"
+      "content": "body@html",
+      "replaceRegex": "<header[^>]*>[\\s\\S]*?</header>###<footer[^>]*>[\\s\\S]*?</footer>###<h2[^>]*>\\s*CONTENTS\\s*</h2>[\\s\\S]*?</table>###<p class=\"toc\">[\\s\\S]*?</p>"
     }
   }
 ]
