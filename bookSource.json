@@ -3,7 +3,7 @@
     "bookSourceName": "ReadFrom",
     "bookSourceUrl": "https://readfrom.net/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Modern published ebooks (GrayCity platform). Online reading, paginated chapters. AnymeX lists the pages bottom-up (last page first); tap the lowest number to start at page 1, and swipe the chapter pill for later pages. Search is shallow (~6 results per query) - vary your search terms.",
+    "bookSourceComment": "Modern published ebooks (GrayCity platform). Online reading, paginated chapters. AnymeX lists the pages bottom-up (last page first); tap the lowest number to start at page 1, and swipe the chapter pill for later pages. Search returns up to ~100 results per query in one page.",
     "bookSourceType": 0,
     "searchUrl": "https://readfrom.net/build_in_search/?q={{key}}",
     "header": {
@@ -61,9 +61,9 @@
     "bookSourceName": "Project Gutenberg",
     "bookSourceUrl": "https://www.gutenberg.org/",
     "bookSourceGroup": "Books",
-    "bookSourceComment": "Public-domain classics. Each book opens as one whole-book chapter (the online reader page); internal per-chapter links can't be resolved by the bridge. Search returns the first 25 hits only (no pagination support in the rule engine).",
+    "bookSourceComment": "Public-domain classics. Each book opens as one whole-book chapter: Gutenberg serves every ebook as a single HTML file, so there are no per-chapter pages to link to. Search pages through results 25 at a time (scroll to load more).",
     "bookSourceType": 0,
-    "searchUrl": "https://www.gutenberg.org/ebooks/search/?query={{key}}",
+    "searchUrl": "https://www.gutenberg.org/ebooks/search/?query={{key}}<&start_index={{page}}5>",
     "ruleSearch": {
       "bookList": "li.booklink",
       "name": "span.title@text",
@@ -78,9 +78,9 @@
       "coverUrl": "meta[property=\"og:image\"]@content"
     },
     "ruleToc": {
-      "chapterList": "a.read-online-button",
+      "chapterList": "meta[property=\"og:url\"]",
       "chapterName": "text",
-      "chapterUrl": "href"
+      "chapterUrl": "content"
     },
     "ruleContent": {
       "content": "div.chapter@html"
